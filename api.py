@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Garland Bot API — Public Chat Bot API
+Xgo Bot API — Public Chat Bot API
 ======================================
-A simple public API for the Garland chatbots. Local only — see README.md for what it does and does not do.
+A simple public API for the Xgo chatbots. Local only — see README.md for what it does and does not do.
 
 What it does:
   - A tiny HTTP API server using ONLY the Python standard library
@@ -15,7 +15,7 @@ What it does:
       GET  /stats     — how many replies / shoutouts this session.
       GET  /privacy   — privacy statement (local only, no tracking).
       GET  /help      — endpoint list and where the docs live.
-  - The reply logic is the same as the Garland Stream Chatbot:
+  - The reply logic is the same as the Xgo Stream Chatbot:
     commands, auto-replies to normal chat, and warm, canned
     empathetic replies. It is NOT a real mind or real feelings.
   - Replies are instant — no delays.
@@ -61,7 +61,7 @@ DEFAULT_CONFIG = {
     "port": 8765,
     "current_song": "Golden Hour — Coolum Coast Walks",
     "uptime_minutes": 42,
-    "socials": "YouTube: Garland Video  |  Twitch: garland_live  |  Kick: garlandlive",
+    "socials": "YouTube: Xgo Video  |  Twitch: garland_live  |  Kick: garlandlive",
     "rules": "Be kind. No spam, no links without permission, no hate. Have fun!",
     "banned_words": ["spamword", "freescam", "buyfollowers"],
 }
@@ -129,7 +129,7 @@ def _word(text, word):
 def get_reply(message, config=None):
     """Return (reply_text, reply_type) for one chat message. Instant, offline.
 
-    Same logic as the Garland Stream Chatbot: commands first, then
+    Same logic as the Xgo Stream Chatbot: commands first, then
     empathy, then auto-replies to normal chat. Canned replies only —
     not a real mind, not real feelings, never medical advice.
     """
@@ -283,20 +283,20 @@ class BotAPIHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self._send_json(200, {"status": "ok", "service": "Garland Bot API",
+            self._send_json(200, {"status": "ok", "service": "Xgo Bot API",
                                   "version": VERSION, "bot": self.config["bot_name"]})
         elif self.path == "/commands":
             self._send_json(200, {"commands": COMMANDS})
         elif self.path == "/stats":
             self._send_json(200, {"stats": dict(STATS)})
         elif self.path == "/privacy":
-            self._send_json(200, {"service": "Garland Bot API", "version": VERSION,
+            self._send_json(200, {"service": "Xgo Bot API", "version": VERSION,
                 "privacy": "No account, no tracking, no personal data collected. "
                 "Requests are handled on your own computer (127.0.0.1 by default) and "
                 "nothing is sent to any outside service. Session counts reset when "
                 "the server restarts. See PRIVACY.md."})
         elif self.path == "/help":
-            self._send_json(200, {"service": "Garland Bot API", "version": VERSION,
+            self._send_json(200, {"service": "Xgo Bot API", "version": VERSION,
                 "endpoints": ["/health", "/commands", "/privacy", "/help",
                               "/reply", "/shoutout", "/stats"],
                 "docs": "See API.md and README.md. Settings live in config.json "
@@ -347,7 +347,7 @@ def run_demo(config=None):
         checks.append((name, ok, detail))
         print(f"  {'PASS' if ok else 'FAIL'}  {name}" + (f" — {detail}" if detail else ""))
 
-    print("Garland Bot API — self-test (no server started)")
+    print("Xgo Bot API — self-test (no server started)")
     status, payload = handle_reply({"message": "hi"}, config)
     check("POST /reply greeting", status == 200 and payload["reply"] != "", payload.get("reply", ""))
     status, payload = handle_reply({"message": "!song"}, config)
@@ -378,7 +378,7 @@ def run_demo(config=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Garland Bot API — local only.")
+    parser = argparse.ArgumentParser(description="Xgo Bot API — local only.")
     parser.add_argument("--version", action="version", version="%(prog)s 1.3.2")
     parser.add_argument("--demo", action="store_true", help="test all endpoints without starting a server")
     parser.add_argument("--host", default=None, help="host to bind (default 127.0.0.1 — local only)")
@@ -399,13 +399,13 @@ def main():
               "do not expose it to the internet. Binding anyway as requested.")
     BotAPIHandler.config = config
     server = HTTPServer((host, port), BotAPIHandler)
-    print(f"Garland Bot API running on http://{host}:{port}  (local only)")
+    print(f"Xgo Bot API running on http://{host}:{port}  (local only)")
     print("Endpoints: GET /health, GET /commands, GET /privacy, GET /help, POST /reply, POST /shoutout, GET /stats")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping Garland Bot API.")
+        print("\nStopping Xgo Bot API.")
         server.server_close()
 
 

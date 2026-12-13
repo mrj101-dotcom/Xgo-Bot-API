@@ -1,14 +1,14 @@
-# Garland Bot API — Public Chat Bot API
+# Xgo Bot API — Public Chat Bot API
 
 **US$19 — demo only, local only.**
 
-A simple public API for the Garland chatbots. Send it a chat message over HTTP, get a bot reply back — commands, auto-replies, empathetic replies and shoutouts, instantly, with no delays.
+A simple public API for the Xgo chatbots. Send it a chat message over HTTP, get a bot reply back — commands, auto-replies, empathetic replies and shoutouts, instantly, with no delays.
 
 ## What it does
 
 - A tiny HTTP API server in one Python file, standard library only — nothing to install.
 - Endpoints: `GET /health`, `GET /commands`, `POST /reply`, `POST /shoutout`, `GET /stats`.
-- Same reply logic as the Garland Stream Chatbot: 20 commands, replies to normal chat (greetings, questions, hype, thank-yous), and warm, canned empathetic replies when someone sounds sad, stressed, frustrated or happy.
+- Same reply logic as the Xgo Stream Chatbot: 20 commands, replies to normal chat (greetings, questions, hype, thank-yous), and warm, canned empathetic replies when someone sounds sad, stressed, frustrated or happy.
 - `POST /shoutout` builds a Twitch link for another streamer, e.g. `https://twitch.tv/byronbayben`.
 - `GET /stats` counts replies, commands, auto-replies, empathy replies, shoutouts and errors for the session.
 - `--demo` mode tests every endpoint without starting a server.

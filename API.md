@@ -1,8 +1,8 @@
-# Garland Bot API — API Documentation
+# Xgo Bot API — API Documentation
 
 **US$19 — demo only, local only.**
 
-A simple public API for the Garland chatbots. A developer calls it over HTTP and gets a bot reply back — the same reply logic as the Garland Stream Chatbot (commands, auto-replies, empathetic replies, shoutouts), with no delays.
+A simple public API for the Xgo chatbots. A developer calls it over HTTP and gets a bot reply back — the same reply logic as the Xgo Stream Chatbot (commands, auto-replies, empathetic replies, shoutouts), with no delays.
 
 > **Honest limits, up front:** this API runs on your own computer only. It does **not** connect to Twitch, YouTube, Kick, Discord, PlayStation Party Chat or Xbox Party Chat. PlayStation and Xbox party chat are closed platforms with no public bot API, so no bot can join them directly — this API does not claim to. It does not read a real live chat, send real messages, or do real voice. It includes no auth, so do not expose it to the internet as-is.
 
@@ -31,7 +31,7 @@ curl http://127.0.0.1:8765/health
 Response:
 
 ```json
-{"status": "ok", "service": "Garland Bot API", "version": "1.3.2", "bot": "GarlandBot"}
+{"status": "ok", "service": "Xgo Bot API", "version": "1.3.2", "bot": "GarlandBot"}
 ```
 
 ### GET /commands
